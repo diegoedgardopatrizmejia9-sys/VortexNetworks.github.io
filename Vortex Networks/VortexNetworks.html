@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex Networks · TIC profesionales</title>
+  <!-- Fuente moderna (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (íconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- jsPDF para generar PDF con formato -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <!-- ===== FAVICON - LOGO EN LA PESTAÑA ===== -->
+  <link rel="icon" type="image/png" href="mis imagenes/logo-vortex.png" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f1a;
+      color: #eef2f6;
+      line-height: 1.5;
+    }
+
+    /* Fondo profesional con gradiente y textura sutil */
+    .bg-professional {
+      background: radial-gradient(circle at 20% 30%, #141b2b, #080b12 80%);
+      position: relative;
+    }
+
+    .bg-professional::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M10 10 L 20 10 L 20 20 L 10 20 Z" fill="%23ffffff" opacity="0.02"/><path d="M40 40 L 50 40 L 50 50 L 40 50 Z" fill="%23ffffff" opacity="0.02"/><path d="M70 70 L 80 70 L 80 80 L 70 80 Z" fill="%23ffffff" opacity="0.02"/><path d="M30 80 L 40 80 L 40 90 L 30 80 Z" fill="%23ffffff" opacity="0.015"/><path d="M80 20 L 90 20 L 90 30 L 80 30 Z" fill="%23ffffff" opacity="0.015"/></svg>');
+      background-size: 180px 180px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.2rem;
+    }
+
+    .logo h1 {
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f0f5ff, #a0c0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo .sub {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #8a9bc0;
+      margin-left: 4px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #c8d6f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      border-bottom-color: #5b9aff;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 4.5rem 0 4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    .hero-text {
+      flex: 1 1 100%;
+      max-width: 800px;
+    }
+
+    .hero-text .badge {
+      display: inline-block;
+      background: rgba(45, 110, 255, 0.15);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #7aa3ff;
+      border: 1px solid rgba(91, 154, 255, 0.2);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h2 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h2 i {
+      color: #5b9aff;
+      margin-right: 6px;
+    }
+
+    .hero-text .highlight {
+      background: linear-gradient(135deg, #7bb0ff, #3b7cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #b8c9ed;
+      max-width: 650px;
+      margin: 0 auto 2.2rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #2a6aff;
+      border: none;
+      padding: 0.85rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.25s;
+      box-shadow: 0 8px 28px rgba(42, 106, 255, 0.25);
+      cursor: default;
+    }
+
+    .btn-primary i {
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: #1a55e0;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(42, 106, 255, 0.4);
+    }
+
+    /* === BOTÓN VER DEMO MODIFICADO === */
+    .btn-demo {
+      background: transparent;
+      border: 1px solid #3f547c;
+      padding: 0.85rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #d0defa;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-demo i {
+      color: #ff0000;
+      font-size: 1.1rem;
+    }
+
+    .btn-demo:hover {
+      background: rgba(255, 0, 0, 0.1);
+      border-color: #ff0000;
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+    }
+
+    .hero-stats {
+      display: flex;
+      margin-top: 2.8rem;
+      gap: 2.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #889bc2;
+    }
+
+    /* ===== SERVICIOS ===== */
+    .services {
+      padding: 4.5rem 0 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .section-header h3 i {
+      color: #5b9aff;
+      margin-right: 10px;
+    }
+
+    .section-header p {
+      color: #a2b7df;
+      max-width: 600px;
+      margin: 0.7rem auto 0;
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(18, 26, 44, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1.8rem;
+      border-radius: 30px;
+      border: 1px solid #29344f;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .card:hover {
+      border-color: #4d6bb0;
+      background: rgba(26, 39, 66, 0.7);
+      transform: translateY(-6px);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: #5b9aff;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+
+    .card h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: #b4c6ec;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    /* ===== MANUALES ===== */
+    .manuales {
+      padding: 2rem 0 4.5rem 0;
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .manual-card {
+      background: rgba(12, 20, 35, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid #2b3857;
+      transition: 0.25s;
+      text-align: center;
+    }
+
+    .manual-card:hover {
+      border-color: #5b9aff;
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0, 20, 80, 0.4);
+    }
+
+    .manual-card i {
+      font-size: 2.8rem;
+      color: #5b9aff;
+      margin-bottom: 1rem;
+    }
+
+    .manual-card h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .manual-card p {
+      color: #b0c3e8;
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-download {
+      background: transparent;
+      border: 1px solid #3f5a88;
+      color: #ccdcff;
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-download i {
+      font-size: 1rem;
+      color: #5b9aff;
+      margin: 0;
+    }
+
+    .btn-download:hover {
+      background: #1a2a4a;
+      border-color: #5b9aff;
+      color: white;
+    }
+
+    /* ===== SOBRE NOSOTROS (TIC) ===== */
+    .about-tic {
+      padding: 3rem 0 4.5rem 0;
+      border-top: 1px solid #1f2a41;
+      border-bottom: 1px solid #1f2a41;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2 1 380px;
+    }
+
+    .about-text h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text h3 i {
+      color: #5b9aff;
+      margin-right: 10px;
+    }
+
+    .about-text p {
+      color: #c2d2f5;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .about-text ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-text ul li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #d3e0ff;
+    }
+
+    .about-text ul li i {
+      color: #5b9aff;
+      width: 20px;
+      font-size: 1.2rem;
+    }
+
+    .about-stats-mini {
+      flex: 1 1 200px;
+      background: #111b2e;
+      padding: 2rem 1.8rem;
+      border-radius: 28px;
+      border: 1px solid #2e3b5a;
+      text-align: center;
+    }
+
+    .about-stats-mini .number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .about-stats-mini .label {
+      color: #8ba0cc;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .about-stats-mini .divider {
+      width: 40px;
+      height: 2px;
+      background: #2a6aff;
+      margin: 0.8rem auto 1rem;
+      border-radius: 4px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 2.8rem 0 2.2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1d263f;
+      color: #889bc2;
+      font-size: 0.95rem;
+    }
+
+    footer .social i {
+      font-size: 1.4rem;
+      margin-left: 1.2rem;
+      color: #5f78aa;
+      transition: 0.2s;
+    }
+
+    footer .social i:hover {
+      color: #b0caff;
+    }
+
+    footer .legal span {
+      margin: 0 0.3rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      header {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        justify-content: center;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .hero-text h2 {
+        font-size: 2.6rem;
+      }
+      .hero-stats {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+      .btn-primary, .btn-demo {
+        padding: 0.7rem 1.8rem;
+      }
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-professional">
+
+  <div class="container">
+    <!-- HEADER con logo VORTEX NETWORKS -->
+    <header>
+      <div class="logo">
+        <h1>VORTEX</h1>
+        <span class="sub">NETWORKS</span>
+      </div>
+      <nav>
+        <a href="#">Inicio</a>
+      </nav>
+    </header>
+
+    <!-- HERO - SIN CUADRO DE ICONOS -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="badge"><i class="fas fa-circle-nodes" style="margin-right: 6px;"></i> TIC · infraestructura · cloud</div>
+        <h2>
+          <i class="fas fa-arrow-right" style="font-size: 2rem; vertical-align: middle;"></i> 
+          Tecnología <span class="highlight">sin límites</span>
+        </h2>
+        <p>
+          En Vortex Networks ofrecemos servicios informáticos integrales: 
+          redes, ciberseguridad, cloud y soporte IT 24/7 para tu empresa.
+        </p>
+        <div class="hero-actions">
+          <span class="btn-primary"><i class="fas fa-rocket"></i> Nuestros servicios los puede encontrar mas abajo</span>
+          
+          <!-- BOTÓN VER DEMO - ENLACE A YOUTUBE -->
+          <a href="https://www.youtube.com/channel/UCCdKoM4P1OzN7XKUcfxp2bg" target="_blank" class="btn-demo">
+            <i class="fab fa-youtube"></i> Canal oficial
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">+450</span>
+            <span class="stat-label">clientes activos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">uptime garantizado</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">soporte técnico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS (TIC) -->
+    <section class="services">
+      <div class="section-header">
+        <h3><i class="fas fa-cubes"></i> Nuestros servicios TIC</h3>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-network-wired"></i>
+          <h4>Redes y conectividad</h4>
+          <p>Diseño, implementación y optimización de redes LAN/WAN, SD-WAN y wireless.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-cloud"></i>
+          <h4>Cloud & virtualización</h4>
+          <p>Migración a la nube, entornos híbridos, VMware, Azure y AWS.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-user-shield"></i>
+          <h4>Ciberseguridad</h4>
+          <p>Firewall, auditoría, protección endpoint, SOC y Zero Trust.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-headset"></i>
+          <h4>Soporte IT 24/7</h4>
+          <p>Mesa de ayuda, gestión de incidencias y mantenimiento proactivo.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-chart-line"></i>
+          <h4>Consultoría TIC</h4>
+          <p>Asesoramiento estratégico, transformación digital y optimización.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-database"></i>
+          <h4>Gestión de datos</h4>
+          <p>Backup, recuperación, BBDD y soluciones de almacenamiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MANUALES ===== -->
+    <section class="manuales">
+      <div class="section-header">
+        <h3><i class="fas fa-book-open"></i> Nuestros manuales</h3>
+        <p>Documentación técnica y guías para sacar el máximo partido a tus servicios.</p>
+      </div>
+      <div class="manual-grid">
+        <div class="manual-card">
+          <h4>Redes y conectividad</h4>
+          <p>Configuración avanzada, troubleshooting y mejores prácticas.</p>
+          <span class="btn-download"><i class="fas fa-download"></i> Descargar</span>
+        </div>
+        <div class="manual-card">
+          <h4>Seguridad informática</h4>
+          <p>Políticas de acceso, cifrado, y gestión de vulnerabilidades.</p>
+          <span class="btn-download"><i class="fas fa-download"></i> Descargar</span>
+        </div>
+        <div class="manual-card">
+          <h4>Cloud & virtualización</h4>
+          <p>Guía de migración, optimización de recursos y automatización.</p>
+          <span class="btn-download"><i class="fas fa-download"></i> Descargar</span>
+        </div>
+        <div class="manual-card">
+          <h4>Soporte TIC 24/7</h4>
+          <p>Procedimientos operativos, escalación y resolución de incidentes.</p>
+          <a href="#" class="btn-download" id="btnDescargarManual">
+            <i class="fas fa-download"></i> Descargar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT TIC -->
+    <section class="about-tic">
+      <div class="about-grid">
+        <div class="about-text">
+          <h3><i class="fas fa-circle-info"></i> Vortex Networks · TIC profesional</h3>
+          <p>
+            Somos un equipo de ingenieros y especialistas apasionados por la tecnología. 
+            Ofrecemos servicios integrales de TI y comunicaciones, adaptados a cada industria.
+          </p>
+          <p>
+            Desde la consultoría estratégica hasta la gestión de infraestructuras críticas, 
+            garantizamos rendimiento, seguridad y escalabilidad.
+          </p>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Más de 12 años en el sector TIC</li>
+            <li><i class="fas fa-check-circle"></i> Certificaciones ISO 27001, ISO 20000</li>
+            <li><i class="fas fa-check-circle"></i> Equipo multidisciplinar +50 profesionales</li>
+            <li><i class="fas fa-check-circle"></i> Partners oficiales: Microsoft, Cisco, VMWare</li>
+          </ul>
+        </div>
+        <div class="about-stats-mini">
+          <div class="number">100%</div>
+          <div class="label">Compromiso</div>
+          <div class="divider"></div>
+          <div class="number">24/7</div>
+          <div class="label">Disponibilidad</div>
+          <div class="divider"></div>
+          <div class="number">+200</div>
+          <div class="label">Proyectos exitosos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <strong>VORTEX NETWORKS</strong> · TIC & servicios informáticos
+      </div>
+      <div class="legal">
+        <span>© 2026</span> · <span>Política de privacidad</span> · <span>Aviso legal</span>
+      </div>
+      <div class="social">
+        <i class="fab fa-github"></i>
+      </div>
+    </footer>
+
+  </div> <!-- end container -->
+</div> <!-- end bg-professional -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const botonDescarga = document.getElementById('btnDescargarManual');
+    
+    botonDescarga.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
+      
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 20;
+      let y = 25;
+      
+      doc.setFontSize(18);
+      doc.setTextColor(30, 80, 200);
+      doc.text('VORTEX NETWORKS', pageWidth / 2, y, { align: 'center' });
+      
+      y += 8;
+      doc.setFontSize(14);
+      doc.setTextColor(50, 50, 80);
+      doc.text('PROTOCOLO DE RESPUESTA A INCIDENTES DE SEGURIDAD', pageWidth / 2, y, { align: 'center' });
+      
+      y += 7;
+      doc.setFontSize(11);
+      doc.setTextColor(100, 100, 120);
+      doc.text('GUÍA RÁPIDA DE REFERENCIA', pageWidth / 2, y, { align: 'center' });
+      
+      y += 10;
+      doc.setDrawColor(200, 200, 220);
+      doc.line(margin, y, pageWidth - margin, y);
+      y += 10;
+      
+      const contenido = [
+        { titulo: '01 Detectar posibles incidentes de seguridad', 
+          texto: 'SEÑALES DE ALERTA (Ejemplos):\n• Comportamiento inusual\n• Intentos de inicio de sesión desconocidos\n• Archivos/programas inesperados\n• Actividad de red visual\n• Alertas/advertencias de seguridad\n\nQUÉ HACER:\n1. Observar y verificar.\n2. Anotar fecha, hora y detalles.\n3. Identificar equipo/cuenta afectada.\n4. No eliminar ni modificar evidencias.\n\nCONTINUAR CUANDO:\nSe haya identificado un posible incidente.' },
+        { titulo: '02 Informar al responsable de TI o seguridad',
+          texto: 'QUÉ HACER:\n1. Informar al equipo de TI o seguridad.\n2. Explicar qué ocurrió.\n3. Indicar cuándo, dónde y qué equipo/cuenta está involucrado.\n4. No realizar cambios no autorizados.\n\nCONTINUAR CUANDO:\nEl responsable ha sido notificado.' },
+        { titulo: '03 Informar al responsable de TI o seguridad',
+          texto: 'QUÉ HACER:\n1. Informar al equipo de TI o seguridad.\n2. Explicar qué ocurrió.\n3. Indicar cuándo, dónde y qué equipo/cuenta está involucrado.\n4. No realizar cambios no autorizados.\n\nCONTINUAR CUANDO:\nEl responsable ha sido notificado.' },
+        { titulo: '04 Evitar que el incidente se propague',
+          texto: 'QUÉ HACER:\n1. Identificar el equipo afectado relacionadas.\n2. Identificar cuentas, IPs o sistemas involucrados.\n3. Mantener el equipo encendido si se requiere análisis.\n4. No reencender la computadora.\n\nACCIÓN RÁPIDA – ANALIZAR\nFiltrar intentos fallidos de inicio de sesión en Windows.\n\nACCIÓN RÁPIDA – VISOR\nRegistros de Windows + Seguridad\n\nEJEMPLO – FILTRAR INTENTOS FALLIDOS\n1. Abrir Visor de eventos.\n2. Ir a: Registros de Windows > Seguridad\n3. Hacer clic en "Filtrar registro actual..."\n4. En "Id. de evento", escribir: 4625' },
+        { titulo: '05 Evitar que la amenaza continúe',
+          texto: 'QUÉ HACER:\n1. Identificar el origen sospechoso (IP, dominio, archivo, etc.).\n2. Bloquear o restringirlo mediante métodos autorizados.\n3. Verificar que la actividad se detenga.\n\nACCIÓN RÁPIDA – CONTENER\nRegistrar y bloquear una dirección IP en Firewall.\n\nUBICACIÓN (Firewall de Windows con seguridad avanzada)\nReglas de entrada – Nueva regla\n\nEJEMPLO – BLOQUEAR IP\n1. Nueva regla...\n2. Personalizada – Siguiente.\n3. IP – Siguiente.\n4. Elegir: "Estas direcciones IP" e ingresar la IP a bloquear.\n5. Bloquear la conexión – Siguiente – Finalizar.\n\nDirección IP: 192.168.1.100' },
+        { titulo: '06 Contener',
+          texto: 'QUÉ HACER:\n1. Eliminar malware o archivos maliciosos.\n2. Cambiar contraseñas comprometidas.\n3. Aplicar actualizaciones del sistema y software.\n4. Corregir configuraciones o vulnerabilidades.\n5. Verificar otros equipos que puedan estar afectados.\n\nCONTINUAR CUANDO:\nLa causa haya sido eliminada o mitigada.' },
+        { titulo: '07 Recuperar',
+          texto: 'QUÉ HACER:\n1. Verificar que el sistema esté limpio y estable.\n2. Restaurar archivos/servicios si es necesario.\n3. Reconectar el sistema a la red cuando esté autorizado.\n4. Monitorear el sistema para detectar actividad inusual.\n\nCONTINUAR CUANDO:\nSe confirme el comportamiento normal.' },
+        { titulo: '08 Documentar',
+          texto: 'QUÉ HACER:\n1. Registrar qué ocurrió.\n2. Fecha y hora.\n3. Sistemas y cuentas afectadas.\n4. Acciones realizadas.\n5. Resultados y evidencias.\n6. Lecciones aprendidas y acciones pendientes.\n\nCONTINUAR CUANDO:\nLa documentación esté completa.' }
+      ];
+      
+      for (let i = 0; i < contenido.length; i++) {
+        const sec = contenido[i];
+        
+        if (y > 250) {
+          doc.addPage();
+          y = 20;
+        }
+        
+        doc.setFontSize(12);
+        doc.setTextColor(30, 80, 200);
+        doc.text(sec.titulo, margin, y);
+        y += 6;
+        
+        doc.setFontSize(9);
+        doc.setTextColor(40, 40, 50);
+        const lines = doc.splitTextToSize(sec.texto, pageWidth - margin * 2);
+        doc.text(lines, margin, y);
+        y += lines.length * 5 + 6;
+        
+        if (i < contenido.length - 1) {
+          doc.setDrawColor(220, 220, 230);
+          doc.line(margin, y - 2, pageWidth - margin, y - 2);
+          y += 4;
+        }
+      }
+      
+      y += 6;
+      doc.setFontSize(10);
+      doc.setTextColor(30, 80, 200);
+      doc.text('Correo: soporte@vortexnetworks.com', margin, y);
+      y += 5;
+      doc.text('Sitio web: www.vortexnetworks.com', margin, y);
+      y += 6;
+      doc.setFontSize(11);
+      doc.setTextColor(80, 80, 100);
+      doc.text('Estamos para ayudarte.', pageWidth / 2, y, { align: 'center' });
+      
+      doc.save('manual_seguridad_vortex.pdf');
+    });
+  });
+</script>
+
+</body>
+</html>
